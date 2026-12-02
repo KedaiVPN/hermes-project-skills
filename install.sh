@@ -3,13 +3,18 @@ set -euo pipefail
 
 REPO_URL="${HERMES_SKILLS_REPO:-https://github.com/KedaiVPN/hermes-project-skills.git}"
 BRANCH="${HERMES_SKILLS_BRANCH:-main}"
-HERMES_BASE="${HERMES_HOME:-$HOME/.hermes}"
-TARGET_DIR="${HERMES_BASE}/skills"
+DEFAULT_BASE="${HERMES_HOME:-$HOME/.hermes}"
+TARGET_DIR=""
 CATEGORY=""
+PROFILE=""
 TARGETS=()
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
+    --profile|-p)
+      PROFILE="${2:-}"
+      shift 2
+      ;;
     --category)
       CATEGORY="${2:-}"
       shift 2
@@ -22,12 +27,14 @@ while [[ $# -gt 0 ]]; do
       cat <<'EOF'
 Usage: install.sh [OPTIONS] [SKILL_NAME ...]
 
-Install Hermes Agent skills from KedaiVPN/hermes-project-skills into $HERMES_HOME/skills.
+Install Hermes Agent skills from KedaiVPN/hermes-project-skills into the active
+profile's skills directory ($HERMES_HOME/skills) or a specific --profile.
 
 Options:
-  --category <name>   Install into a category subfolder under skills/ (e.g. software-development)
-  --target <dir>      Override target skills directory (default: ${HERMES_HOME:-$HOME/.hermes}/skills)
-  -h, --help          Show this help message
+  -p, --profile <name>  Install into a specific Hermes profile (~/.hermes/profiles/<name>/skills)
+  --category <name>     Install into a category subfolder under skills/ (e.g. software-development)
+  --target <dir>        Override target skills directory explicitly
+  -h, --help            Show this help message
 EOF
       exit 0
       ;;
@@ -37,6 +44,22 @@ EOF
       ;;
   esac
 done
+
+if [[ -z "$TARGET_DIR" ]]; then
+  if [[ -n "$PROFILE" ]]; then
+    ROOT_BASE="${HERMES_HOME:-$HOME/.hermes}"
+    if [[ "$ROOT_BASE" == *"/profiles/"* ]]; then
+      ROOT_BASE="${ROOT_BASE%%/profiles/*}"
+    fi
+    if [[ "$PROFILE" == "default" ]]; then
+      TARGET_DIR="${ROOT_BASE}/skills"
+    else
+      TARGET_DIR="${ROOT_BASE}/profiles/${PROFILE}/skills"
+    fi
+  else
+    TARGET_DIR="${DEFAULT_BASE}/skills"
+  fi
+fi
 
 if [[ -n "$CATEGORY" ]]; then
   DEST_ROOT="${TARGET_DIR}/${CATEGORY}"

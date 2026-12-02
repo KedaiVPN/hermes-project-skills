@@ -2,48 +2,64 @@
 
 Koleksi **25 skill aktif** untuk [Hermes Agent](https://github.com/NousResearch/hermes-agent) yang mencakup workflow pengembangan, deployment, operasional, dan analisis project **POS Kedai**, **KedaiVPN / Kedai SSH**, **Payment Gateway (QRIS)**, serta **infrastruktur VPS & Hermes**.
 
-Seluruh skill disusun mengikuti struktur native Hermes (`skills/<nama-skill>/SKILL.md` + `skills.sh.json`), sehingga kompatibel langsung dengan `hermes skills tap`, `hermes skills install`, maupun instalasi langsung ke `$HERMES_HOME/skills/`.
+Seluruh skill disusun mengikuti struktur native Hermes (`skills/<nama-skill>/SKILL.md` + `skills.sh.json`), sehingga kompatibel langsung dengan `hermes skills tap`, `hermes skills install`, maupun instalasi ke **profile mana saja** (`default` atau custom profile seperti `~/.hermes/profiles/<nama-profile>/`).
 
 ---
 
 ## Cara Install Cepat (Copy-Paste Prompt ke Hermes Agent)
 
-Salin salah satu prompt di bawah ini lalu kirim langsung ke chat Hermes Agent (CLI, TUI, Desktop, atau Telegram).
+Salin salah satu prompt di bawah ini lalu kirim langsung ke chat Hermes Agent (CLI, TUI, Desktop, atau Telegram). Di dalam session Hermes yang memakai profile aktif, `$HERMES_HOME` otomatis mengarah ke direktori profile yang sedang berjalan (bukan hanya `default`).
 
-### 1. Prompt Install Semua Skill (25 Skill)
+### 1. Prompt Install Semua Skill (Otomatis ke Profile yang Sedang Aktif)
 
 ```text
-Tolong install semua skill dari repository GitHub https://github.com/KedaiVPN/hermes-project-skills ke direktori skills Hermes aktif ($HERMES_HOME/skills/, default ~/.hermes/skills/). Clone repo ke direktori sementara lalu jalankan install.sh dan hapus folder sementara setelah selesai:
+Tolong install semua skill dari repository GitHub https://github.com/KedaiVPN/hermes-project-skills ke direktori skills profile Hermes yang sedang aktif saat ini (resolve dari $HERMES_HOME/skills/, jangan hardcode ~/.hermes jika sedang berjalan di profile lain). Clone repo ke direktori sementara lalu jalankan install.sh dan hapus folder sementara setelah selesai:
 tmp_dir=$(mktemp -d) && git clone --depth 1 https://github.com/KedaiVPN/hermes-project-skills.git "$tmp_dir/repo" && bash "$tmp_dir/repo/install.sh" && rm -rf "$tmp_dir"
-Setelah selesai, verifikasi dengan `hermes skills list` dan tampilkan daftar skill yang berhasil terpasang.
+Setelah selesai, verifikasi isi folder "$HERMES_HOME/skills/" dan pastikan seluruh 25 skill sudah terpasang.
 ```
 
-### 2. Prompt Install Skill Tertentu Saja
+### 2. Prompt Install ke Profile Tertentu (dari Session Mana Saja)
 
-Ganti `<nama-skill-1>` dan `<nama-skill-2>` sesuai kebutuhan:
+Ganti `<nama-profile>` dengan nama profile tujuan (misalnya `natasha`, `kerja`, dll.):
 
 ```text
-Tolong install skill `<nama-skill-1>` dan `<nama-skill-2>` dari repository https://github.com/KedaiVPN/hermes-project-skills ke direktori skills Hermes aktif ($HERMES_HOME/skills/). Jalankan:
+Tolong install semua skill dari repository GitHub https://github.com/KedaiVPN/hermes-project-skills ke profile Hermes `<nama-profile>`. Jalankan:
+tmp_dir=$(mktemp -d) && git clone --depth 1 https://github.com/KedaiVPN/hermes-project-skills.git "$tmp_dir/repo" && bash "$tmp_dir/repo/install.sh" --profile <nama-profile> && rm -rf "$tmp_dir"
+Setelah selesai, verifikasi dengan `hermes -p <nama-profile> skills list`.
+```
+
+### 3. Prompt Install Skill Tertentu Saja
+
+Ganti `<nama-skill-1>` dan `<nama-skill-2>` sesuai kebutuhan (tambahkan `--profile <nama-profile>` sebelum nama skill jika ingin menargetkan profile lain):
+
+```text
+Tolong install skill `<nama-skill-1>` dan `<nama-skill-2>` dari repository https://github.com/KedaiVPN/hermes-project-skills ke direktori skills profile aktif ($HERMES_HOME/skills/). Jalankan:
 tmp_dir=$(mktemp -d) && git clone --depth 1 https://github.com/KedaiVPN/hermes-project-skills.git "$tmp_dir/repo" && bash "$tmp_dir/repo/install.sh" <nama-skill-1> <nama-skill-2> && rm -rf "$tmp_dir"
 Lalu verifikasi file SKILL.md masing-masing sudah terpasang.
 ```
 
-### 3. Prompt Tambah sebagai Source Tap Hermes
+### 4. Prompt Tambah sebagai Source Tap Hermes
 
 ```text
-Tambahkan repository KedaiVPN/hermes-project-skills sebagai custom tap Hermes dengan perintah `hermes skills tap add KedaiVPN/hermes-project-skills`, lalu cek hasilnya dengan `hermes skills tap list`.
+Tambahkan repository KedaiVPN/hermes-project-skills sebagai custom tap Hermes untuk profile aktif dengan perintah `hermes skills tap add KedaiVPN/hermes-project-skills`, lalu cek hasilnya dengan `hermes skills tap list`.
 ```
 
 ---
 
 ## Cara Install Manual via Terminal / Hermes CLI
 
-### Opsi A — Installer Satu Baris (Direkomendasikan)
+### Opsi A — Installer Satu Baris (Mendukung Multi-Profile)
 
 Menginstall seluruh 25 skill ke `${HERMES_HOME:-$HOME/.hermes}/skills/`:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/KedaiVPN/hermes-project-skills/main/install.sh | bash
+```
+
+Install ke **profile tertentu** (misalnya profile `natasha` -> `~/.hermes/profiles/natasha/skills/`):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/KedaiVPN/hermes-project-skills/main/install.sh | bash -s -- --profile natasha
 ```
 
 Install ke subfolder kategori tertentu (misalnya `software-development`):
@@ -60,8 +76,10 @@ curl -fsSL https://raw.githubusercontent.com/KedaiVPN/hermes-project-skills/main
 
 ### Opsi B — Via `hermes skills tap` & `hermes skills install`
 
+Tambahkan `-p <nama-profile>` sebelum `skills` jika menargetkan profile selain `default`:
+
 ```bash
-# Daftarkan repository sebagai tap Hermes
+# Daftarkan repository sebagai tap Hermes (tambah -p <profile> bila perlu)
 hermes skills tap add KedaiVPN/hermes-project-skills
 
 # Cari skill dari tap
