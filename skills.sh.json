@@ -1,0 +1,55 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "groupings": [
+    {
+      "title": "POS Kedai",
+      "skills": [
+        "pos-kedai-android-build-deliver",
+        "website-pos-kedai",
+        "pos-kedai-landing"
+      ]
+    },
+    {
+      "title": "KedaiVPN & Tunneling",
+      "skills": [
+        "website-kedai-ssh-seo",
+        "licence-manager",
+        "kedaivpn-tunneling-analysis",
+        "dynamic-slowdns-httpcustom",
+        "http-custom-config-spec",
+        "vpn-account-limit-lifecycle"
+      ]
+    },
+    {
+      "title": "Payment Gateway & Merchant",
+      "skills": [
+        "multi-tenant-payment-gateway-platform",
+        "multi-provider-payment-gateway",
+        "merchant-api-integration"
+      ]
+    },
+    {
+      "title": "VPS, Hermes & Social Media",
+      "skills": [
+        "9router-gateway-ops",
+        "hermes-mission-dashboard-debugging",
+        "social-media-posting-cron-composio"
+      ]
+    },
+    {
+      "title": "Workflow & Engineering",
+      "skills": [
+        "vps-web-deployment",
+        "web-ui-maintenance",
+        "fullstack-feature-planning",
+        "incremental-script-migration",
+        "linux-bash-installer-resilience",
+        "node-sqlite-webapp",
+        "ubuntu-ssh-service-modern-setup",
+        "play-store-android-signing",
+        "reusable-components-fullstack",
+        "messaging-gateway-ops"
+      ]
+    }
+  ]
+}
