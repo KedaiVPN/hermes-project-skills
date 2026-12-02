@@ -13,8 +13,8 @@ Salin salah satu prompt di bawah ini lalu kirim langsung ke chat Hermes Agent (C
 ### 1. Prompt Install Semua Skill (25 Skill)
 
 ```text
-Tolong install semua skill dari repository GitHub https://github.com/KedaiVPN/hermes-project-skills ke direktori skills Hermes aktif ($HERMES_HOME/skills/, default ~/.hermes/skills/). Jalankan installer resminya dengan perintah:
-curl -fsSL https://raw.githubusercontent.com/KedaiVPN/hermes-project-skills/main/install.sh | bash
+Tolong install semua skill dari repository GitHub https://github.com/KedaiVPN/hermes-project-skills ke direktori skills Hermes aktif ($HERMES_HOME/skills/, default ~/.hermes/skills/). Clone repo ke direktori sementara lalu jalankan install.sh dan hapus folder sementara setelah selesai:
+tmp_dir=$(mktemp -d) && git clone --depth 1 https://github.com/KedaiVPN/hermes-project-skills.git "$tmp_dir/repo" && bash "$tmp_dir/repo/install.sh" && rm -rf "$tmp_dir"
 Setelah selesai, verifikasi dengan `hermes skills list` dan tampilkan daftar skill yang berhasil terpasang.
 ```
 
@@ -24,7 +24,7 @@ Ganti `<nama-skill-1>` dan `<nama-skill-2>` sesuai kebutuhan:
 
 ```text
 Tolong install skill `<nama-skill-1>` dan `<nama-skill-2>` dari repository https://github.com/KedaiVPN/hermes-project-skills ke direktori skills Hermes aktif ($HERMES_HOME/skills/). Jalankan:
-curl -fsSL https://raw.githubusercontent.com/KedaiVPN/hermes-project-skills/main/install.sh | bash -s -- <nama-skill-1> <nama-skill-2>
+tmp_dir=$(mktemp -d) && git clone --depth 1 https://github.com/KedaiVPN/hermes-project-skills.git "$tmp_dir/repo" && bash "$tmp_dir/repo/install.sh" <nama-skill-1> <nama-skill-2> && rm -rf "$tmp_dir"
 Lalu verifikasi file SKILL.md masing-masing sudah terpasang.
 ```
 
